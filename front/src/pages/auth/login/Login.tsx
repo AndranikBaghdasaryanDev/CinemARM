@@ -21,7 +21,7 @@ export const Login = () => {
     try {
       const response = await Axios.post('/auth/login', { email, password });
       localStorage.setItem('accessToken', response.data.accessToken);
-      navigate('/cinema'); 
+      navigate('/'); 
     } catch (err: any) {
       setError(err.response?.data?.error || 'Invalid credentials.');
     } finally {

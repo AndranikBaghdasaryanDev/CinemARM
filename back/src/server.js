@@ -6,7 +6,7 @@ const startServer = async () => {
   try {
     await connectDB();
     
-    app.listen(env.port, () => {
+    app.listen(env.port, '0.0.0.0', () => {
       console.log(`🚀 Server is running on port ${env.port}`);
     });
   } catch (error) {

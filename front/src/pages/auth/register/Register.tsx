@@ -30,7 +30,7 @@ export const Register = () => {
 
       const { accessToken } = response.data;
       localStorage.setItem("accessToken", accessToken);
-      navigate("/");
+      navigate("/login");
     } catch (err: any) {
       setError(
         err.response?.data?.err || "Registration failed. Please try again.",
@@ -146,7 +146,7 @@ export const Register = () => {
           {/* Footer */}
           <div className="mt-8 text-center border-t border-white/10 pt-6">
             <Link
-              to="/"
+              to="/login"
               className="text-gray-300 text-xs font-medium hover:text-white transition-colors uppercase tracking-widest"
             >
               Already a member?{" "}
