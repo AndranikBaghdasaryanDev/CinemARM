@@ -8,6 +8,7 @@ import { AddMovie } from "../pages/admin/add-movie";
 import { Admin } from "../pages/admin/Admin";
 import { Movie } from "../pages/menu/movie/Movie";
 import MovieList from "../pages/admin/MovieList";
+import { NotFound } from "../pages/404/NotFound";
 
 const ProtectedRoute = () => {
   const token = localStorage.getItem("accessToken");
@@ -76,5 +77,9 @@ export const routes: AppRoute[] = [
         ],
       },
     ],
+  },
+  {
+    path: "*",
+    element: <NotFound />,
   },
 ];

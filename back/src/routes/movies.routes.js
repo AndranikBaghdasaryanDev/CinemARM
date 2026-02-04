@@ -6,6 +6,7 @@ const {
   addMovie,
   getMovies,
   deleteMovie,
+  getTrailer,
 } = require("../controllers/movies.controller");
 const upload = require("../middlewares/upload.middleware");
 const { protect } = require("../middlewares/auth.middleware");
@@ -13,6 +14,9 @@ const { admin } = require("../middlewares/role.middleware");
 const Movie = require("../models/Movie");
 
 router.get("/", getMovies);
+
+router.get("/:id/trailer", getTrailer);
+
 router.delete("/:id", protect, admin, deleteMovie);
 
 router.get("/uploads-list", (req, res) => {
@@ -41,10 +45,25 @@ router.get("/:id", async (req, res) => {
 
     res.json(movie);
   } catch (err) {
-    console.error("Backend error:", err);
     res
       .status(500)
       .json({ message: "Internal Server Error", error: err.message });
+  }
+});
+
+router.get("/search/:title", async (req, res) => {
+  try {
+    const { title } = req.params;
+
+    const movies = await Movie.find({
+      title: { $regex: title, $options: "i" },
+    }).limit(5); 
+
+    res.json(movies);
+  } catch (err) {
+    res
+      .status(500)
+      .json({ message: "Error searching movies", error: err.message });
   }
 });
 
@@ -55,6 +74,7 @@ router.post(
   upload.fields([
     { name: "posterUrl", maxCount: 1 },
     { name: "imageUrl", maxCount: 1 },
+    { name: "videoUrl", maxCount: 1 },
   ]),
   addMovie,
 );

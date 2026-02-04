@@ -15,6 +15,7 @@ const renderRoutes = (allRoutes: AppRoute[]) => {
       >
         {children ? renderRoutes(children) : null}
       </Route>
+      
     );
   });
 };
