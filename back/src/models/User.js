@@ -6,6 +6,18 @@ const userSchema = mongoose.Schema(
       type: String,
       required: true,
     },
+    loginAttempts: {
+      type: Number,
+      required: true,
+      default: 0,
+    },
+    lockUntil: {
+      type: Number,
+    },
+    balance: {
+      type: Number,
+      default: 0,
+    },
     email: {
       type: String,
       unique: true,
@@ -17,32 +29,15 @@ const userSchema = mongoose.Schema(
       type: String,
       minlength: 6,
       select: false,
-      required: true,
+      required: false,
     },
     role: {
       type: String,
       enum: ["user", "admin"],
       default: "user",
     },
-    points: {
-      type: Number,
-      default: function () {
-        return this.role === "user" ? 0 : undefined;
-      },
-      validate: {
-        validator: function (value) {
-          if (this.role === "admin" && value !== undefined && value !== null) {
-            return false;
-          }
-          return true;
-        },
-        message: "Admin cannot have points...",
-      },
-    },
   },
   { timestamps: true },
 );
 
-const User = mongoose.model("User", userSchema);
-
-module.exports = User;
+module.exports = mongoose.model("User", userSchema);

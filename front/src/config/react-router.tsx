@@ -3,12 +3,17 @@ import type { JSX } from "react";
 import { Register } from "../pages/auth/register/Register";
 import { Login } from "../pages/auth/login/Login";
 import { CinemaLayout } from "../pages/CinemaLayout";
-import { Home } from "../pages/menu/Home"; // Ներմուծում ենք Home էջը
+import { Home } from "../pages/menu/Home";
 import { AddMovie } from "../pages/admin/add-movie";
 import { Admin } from "../pages/admin/Admin";
 import { Movie } from "../pages/menu/movie/Movie";
 import MovieList from "../pages/admin/MovieList";
 import { NotFound } from "../pages/404/NotFound";
+import { Users } from "../pages/admin/AllUsersList";
+import { Discover } from "../pages/menu/movie/Discover";
+import { AddCinema } from "../pages/admin/AddCinema";
+import { Booking } from "../pages/menu/movie/Booking";
+import  PaymentHistory  from "../pages/menu/movie/Payment";
 
 const ProtectedRoute = () => {
   const token = localStorage.getItem("accessToken");
@@ -20,16 +25,7 @@ const PublicRoute = () => {
   return !token ? <Outlet /> : <Navigate to="/" replace />;
 };
 
-export type AppRoute =
-  | { path: string; index?: never; element: JSX.Element; children?: AppRoute[] }
-  | { index: true; path?: never; element: JSX.Element; children?: AppRoute[] }
-  | {
-      path?: never;
-      index?: never;
-      element: JSX.Element;
-      children?: AppRoute[];
-    };
-export const routes: AppRoute[] = [
+export const routes = [
   {
     element: <PublicRoute />,
     children: [
@@ -54,23 +50,35 @@ export const routes: AppRoute[] = [
           },
           {
             path: "movies",
-            element: <div className="text-white p-10">Movies Page</div>,
+            element: <Discover />,
           },
           {
-            path: "admin", // Հանիր "/" նշանը այստեղից
+            path: "profile/payments",  
+            element: <PaymentHistory />,
+          },
+          {
+            path: "cinema/:cinemaId/:id",
+            element: <Booking />,
+          },
+          {
+            path: "admin",
             element: <Admin />,
             children: [
               {
-                index: true, // Սա կլինի /admin հասցեն
-                element: <Navigate to="list" replace />, // Ավտոմատ տար list
+                path: "add-cinema",
+                element: <AddCinema />,
               },
               {
-                path: "add-movie", // /admin/add-movie
+                path: "add-movie",
                 element: <AddMovie />,
               },
               {
-                path: "list", // /admin/list
+                path: "list",
                 element: <MovieList />,
+              },
+              {
+                path: "get-users",
+                element: <Users />,
               },
             ],
           },

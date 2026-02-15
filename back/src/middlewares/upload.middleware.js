@@ -5,9 +5,13 @@ const fs = require("fs");
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     const rootDir = path.join(process.cwd(), "public", "uploads");
+    let dir = rootDir;
 
-    const dir =
-      file.fieldname === "videoUrl" ? path.join(rootDir, "videos") : rootDir;
+    if (file.fieldname === "videoUrl") {
+      dir = path.join(rootDir, "videos");
+    } else if (file.fieldname === "imageUrl") {
+      dir = path.join(rootDir, "not");
+    }
 
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
@@ -20,31 +24,9 @@ const storage = multer.diskStorage({
   },
 });
 
-const fileFilter = (req, file, cb) => {
-  const allowedImageTypes = /jpeg|jpg|png|webp|gif/;
-  const allowedVideoTypes = /mp4|mov|avi|mkv/;
-
-  const extname =
-    allowedImageTypes.test(path.extname(file.originalname).toLowerCase()) ||
-    allowedVideoTypes.test(path.extname(file.originalname).toLowerCase());
-
-  const mimetype =
-    allowedImageTypes.test(file.mimetype) ||
-    allowedVideoTypes.test(file.mimetype);
-
-  if (mimetype && extname) {
-    return cb(null, true);
-  } else {
-    cb(new Error("Սխալ ֆայլի տեսակ: Միայն նկարներ և վիդեոներ!"));
-  }
-};
-
 const upload = multer({
   storage,
-  fileFilter,
-  limits: {
-    fileSize: 1024 * 1024 * 100, 
-  },
+  limits: { fileSize: 1024 * 1024 * 500 }, // 500MB
 });
 
 module.exports = upload;

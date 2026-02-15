@@ -3,6 +3,8 @@ import { Axios } from "../../../config/axios";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../../../config/axios";
+
 
 export const Search = () => {
   const [title, setTitle] = useState("");
@@ -30,6 +32,17 @@ export const Search = () => {
     return () => clearTimeout(delay);
   }, [title]);
 
+ 
+  const getSearchImageUrl = (path: string) => {
+    if (!path) return "";
+    if (path.startsWith("http")) return path;
+
+    const cleanPath = path.replace("/not/", "/");
+    const finalPath = cleanPath.startsWith("/") ? cleanPath : `/${cleanPath}`;
+
+    return `${API_URL}${finalPath}`;
+  };
+
   return (
     <div className="relative w-64 group hidden xl:block">
       <MagnifyingGlassIcon className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
@@ -55,14 +68,18 @@ export const Search = () => {
                 key={movie._id}
                 onClick={() => {
                   navigate(`/movie/${movie._id}`);
-                  setTitle(""); // Մաքրում ենք որոնումը սեղմելուց հետո
+                  setTitle(""); 
                 }}
                 className="p-3 hover:bg-red-600/10 cursor-pointer flex items-center gap-3 transition-colors border-b border-zinc-100 dark:border-white/5 last:border-none"
               >
                 <img
-                  src={`http://localhost:7777${movie.posterUrl}`}
-                  className="w-8 h-10 object-cover rounded"
+                  /* Ուղղված է movie.imageUrl-ի (կամ movie.posterUrl-ի) և path-ի տրամաբանությունը */
+                  src={getSearchImageUrl(movie.posterUrl || movie.imageUrl)}
+                  className="w-8 h-10 object-cover rounded bg-zinc-200 dark:bg-zinc-800"
                   alt={movie.title}
+                  onError={(e: any) => {
+                    e.target.src = "https://via.placeholder.com/32x40?text=No";
+                  }}
                 />
                 <div className="flex flex-col overflow-hidden">
                   <span className="text-[11px] font-bold truncate dark:text-white">

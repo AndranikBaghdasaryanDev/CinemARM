@@ -3,8 +3,10 @@ import { useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Lock, Ticket, ChevronRight, User } from "lucide-react";
 import { Axios } from "../../../config/axios";
+import { useTranslation } from "react-i18next";
 
 export const Register = () => {
+  const { t } = useTranslation();
   const [name, setName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
@@ -32,9 +34,7 @@ export const Register = () => {
       localStorage.setItem("accessToken", accessToken);
       navigate("/login");
     } catch (err: any) {
-      setError(
-        err.response?.data?.err || "Registration failed. Please try again.",
-      );
+      setError(err.response?.data?.err || t("registration_failed"));
     } finally {
       setLoading(false);
     }
@@ -71,7 +71,7 @@ export const Register = () => {
               CINEMA<span className="text-red-600">TIC</span>
             </h1>
             <p className="text-gray-300 text-[11px] mt-1 font-medium tracking-[0.2em] uppercase opacity-80">
-              Create your premiere account
+              {t("create_premiere_account")}
             </p>
           </div>
 
@@ -99,7 +99,7 @@ export const Register = () => {
                 onChange={(e) => setName(e.target.value)}
                 required
                 className="w-full bg-white/10 border border-white/10 rounded-2xl pl-14 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-red-600/50 transition-all placeholder:text-gray-400 text-sm font-medium"
-                placeholder="Full Name"
+                placeholder={t("full_name")}
               />
             </div>
 
@@ -114,7 +114,7 @@ export const Register = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 className="w-full bg-white/10 border border-white/10 rounded-2xl pl-14 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-red-600/50 transition-all placeholder:text-gray-400 text-sm font-medium"
-                placeholder="Email Address"
+                placeholder={t("email_address")}
               />
             </div>
 
@@ -129,7 +129,7 @@ export const Register = () => {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 className="w-full bg-white/10 border border-white/10 rounded-2xl pl-14 pr-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-red-600/50 transition-all placeholder:text-gray-400 text-sm font-medium"
-                placeholder="Create Password"
+                placeholder={t("create_password")}
               />
             </div>
 
@@ -138,7 +138,7 @@ export const Register = () => {
               disabled={loading}
               className="w-full h-14 bg-red-600 hover:bg-red-700 text-white rounded-2xl font-bold uppercase tracking-widest flex items-center justify-center gap-2 shadow-xl shadow-red-600/20 transition-all active:scale-95 disabled:opacity-50 mt-4"
             >
-              {loading ? "Joining Theater..." : "Get Your Ticket"}
+              {loading ? t("joining_theater") : t("get_your_ticket")}
               {!loading && <ChevronRight size={18} />}
             </button>
           </form>
@@ -149,9 +149,9 @@ export const Register = () => {
               to="/login"
               className="text-gray-300 text-xs font-medium hover:text-white transition-colors uppercase tracking-widest"
             >
-              Already a member?{" "}
+              {t("already_a_member")}{" "}
               <span className="text-red-500 font-bold ml-1 hover:underline underline-offset-4">
-                Sign In
+                {t("login")}
               </span>
             </Link>
           </div>

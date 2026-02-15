@@ -9,7 +9,7 @@ const sendWelcomeEmail = async (to, name) => {
       subject: 'Բարի գալուստ Cinematic!',
       html: `
         <div style="background-color: #141414; color: white; padding: 20px; font-family: sans-serif; text-align: center;">
-          <h1 style="color: #e50914;">CinemaX</h1>
+          <h1 style="color: #e50914;">CinemaTic</h1>
           <h2>Ողջույն, ${name}</h2>
           <p>Շնորհակալություն գրանցվելու համար։ Այժմ կարող եք դիտել լավագույն ֆիլմերը մեր հարթակում։</p>
           <a href="${env.clientUrl}" style="background-color: #e50914; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin-top: 20px;">Անցնել կայք</a>

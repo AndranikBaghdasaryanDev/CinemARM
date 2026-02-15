@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { Home, ArrowLeft, AlertCircle, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export const NotFound = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   // Ստեղծում ենք 20-30 հատ սխալի պատուհան, որոնք պետք է շարվեն իրար վրա
   const windows = Array.from({ length: 25 });
@@ -41,7 +43,7 @@ export const NotFound = () => {
               <div className="flex items-center gap-2">
                 <AlertCircle size={12} className="text-red-600" />
                 <span className="text-[9px] font-bold text-zinc-300 uppercase tracking-tighter">
-                  System_Error_0x404
+                  {t("system_error_404")}
                 </span>
               </div>
               <X size={12} className="text-zinc-500" />
@@ -50,10 +52,10 @@ export const NotFound = () => {
             {/* Window Body */}
             <div className="p-6 bg-zinc-900 flex flex-col items-center gap-4">
               <div className="text-4xl font-black italic text-white tracking-tighter">
-                404
+                {t("http_404")}
               </div>
               <p className="text-[10px] text-zinc-500 text-center font-mono uppercase">
-                The requested scene is corrupted or deleted.
+                {t("scene_corrupted")}
               </p>
               <div className="w-full bg-zinc-800 h-1 rounded-full overflow-hidden">
                 <motion.div
@@ -75,11 +77,11 @@ export const NotFound = () => {
           transition={{ repeat: Infinity, duration: 2 }}
           className="text-6xl font-black italic uppercase tracking-tighter mb-4"
         >
-          FATAL <span className="text-red-600">ERROR</span>
+          {t("fatal_error")}
         </motion.h1>
 
         <p className="text-zinc-400 text-xs font-bold uppercase tracking-[0.3em] mb-10">
-          The cinematic sequence has failed
+          {t("cinematic_sequence_failed")}
         </p>
 
         <div className="flex flex-col md:flex-row items-center gap-6 justify-center">
@@ -90,7 +92,7 @@ export const NotFound = () => {
             className="flex items-center gap-3 bg-red-600 text-white px-10 py-4 rounded-2xl font-black uppercase tracking-widest text-[10px] transition-all"
           >
             <Home size={14} />
-            Emergency Reboot
+            {t("emergency_reboot")}
           </motion.button>
 
           <button
@@ -98,7 +100,7 @@ export const NotFound = () => {
             className="flex items-center gap-2 text-zinc-500 hover:text-white transition-colors font-black uppercase tracking-widest text-[10px]"
           >
             <ArrowLeft size={14} />
-            Go Back
+            {t("go_back")}
           </button>
         </div>
       </div>

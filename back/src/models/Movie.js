@@ -5,18 +5,23 @@ const movieSchema = new mongoose.Schema(
     title: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
     },
     description: {
       type: String,
       required: true,
     },
     posterUrl: {
-      type: String, 
+      type: String,
+      required: true,
+    },
+    cinema: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Cinema", 
       required: true,
     },
     imageUrl: {
-      type: String, 
+      type: String,
       required: true,
     },
     genre: {
@@ -27,14 +32,20 @@ const movieSchema = new mongoose.Schema(
       type: Number,
       default: 0,
       min: 0,
-      max: 10
+      max: 10,
     },
     releaseDate: {
       type: Date,
+      required: true,
+    },
+    price: {
+      type: Number,
+      required: true,
+      default: 0,
     },
     videoUrl: {
       type: String, 
-    }
+    },
   },
   { timestamps: true },
 );
